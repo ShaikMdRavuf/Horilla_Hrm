@@ -1,6 +1,7 @@
 import {test , expect} from '@playwright/test'
 import { type } from 'node:os';
 
+
 test('opening browser' , {
     annotation:{
         type:'open application',
@@ -10,7 +11,7 @@ test('opening browser' , {
  },  
 
     async({page}) =>{
-    await page.goto("https://hr.demo.horilla.com/login/?next=/");
+    await page.goto(process.env.url);
     await expect(page).toHaveTitle(/Login - Horilla Dashboard/);
 
 })
@@ -27,5 +28,5 @@ test('login with valid credientails',{
 },async ({page}) =>{
     await page.goto("https://hr.demo.horilla.com/login/?next=/")
     await expect(page).toHaveTitle(/Login - Horilla Dashboard/);
-    test.abort("does not publish this is have an defect")
+    //test.abort("does not publish this is have an defect")
 })
